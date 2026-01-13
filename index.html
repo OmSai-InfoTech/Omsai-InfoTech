@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OMSAI Infotech – BPO & Data Solutions</title>
+  <title>OmSai-Infotech </title>
 
   <!-- Bootstrap CSS -->
   <link
@@ -25,30 +25,111 @@
   <style>
     body {
       font-family: 'Segoe UI', sans-serif;
-      margin-top: 80px; /* offset for fixed navbar */
+      margin-top: 65px; /* offset for fixed navbar */
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
     }
 
     /* NAVBAR STYLING */
     .navbar {
-      background: linear-gradient(90deg, #ffffff, #ffffff);
+      background: linear-gradient(90deg, #ffffff 0%, #f8f9fa 100%);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(13, 110, 253, 0.1);
+      padding: 0.6rem 0 !important;
+      height: auto;
+      width: 100vw;
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .navbar .container {
+      width: 100%;
+      max-width: 100%;
+      padding-left: 15px;
+      padding-right: 15px;
     }
 
     .navbar-brand img {
-      height: 60px;
+      height: 42px;
+      max-width: 150px;
+      width: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand img:hover {
+      transform: scale(1.05);
     }
 
     .navbar-nav .nav-link {
-      color: rgb(0, 0, 0) !important;
-      margin-left: 20px;
-      font-size: 18px;
-      transition: 0.3s;
+      color: #333 !important;
+      margin-left: 18px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 5px 0 !important;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #0d6efd, #0111ec);
+      transition: width 0.3s ease;
     }
 
     .navbar-nav .nav-link:hover {
-      color: #0111ec !important;
+      color: #0d6efd !important;
     }
 
-    /* HERO SECTION */
+    .navbar-nav .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .navbar-nav .nav-link.active {
+      color: #0d6efd !important;
+      font-weight: 600;
+    }
+
+    .navbar-nav .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* NAVBAR TOGGLER STYLING */
+    .navbar-toggler {
+      padding: 0.2rem 0.4rem !important;
+      border: none;
+      outline: none;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+      outline: none;
+    }
+
+    .navbar-toggler-icon {
+      width: 1.2rem;
+      height: 1.2rem;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230d6efd' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+
+    .navbar-toggler:hover .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230111ec' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
     .hero-section {
       background: url('assets/img/hero.jpg') center/cover no-repeat;
       height: 90vh;
@@ -107,25 +188,28 @@
       justify-content: space-between;
       gap: 20px;
       box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.08);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .info-box {
       display: flex;
       align-items: center;
       background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      flex: 1 1 30%;
-      min-width: 250px;
+      padding: 25px 20px;
+      border-radius: 15px;
+      flex: 1 1 22%;
+      min-width: 160px;
       gap: 15px;
       box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.05);
-      margin-bottom: 15px;
-      transition: transform 0.3s;
+      transition: all 0.3s ease;
+      flex-direction: column;
+      text-align: center;
+      border: 1px solid rgba(0, 0, 0, 0.05);
     }
 
     .info-box:hover {
-      transform: translateY(-5px);
+      transform: translateY(-8px);
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
     }
 
     .icon-box {
@@ -135,16 +219,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0d6efd;
-      transition: 0.3s ease-in-out;
+      background: transparent;
+      transition: all 0.3s ease-in-out;
       cursor: pointer;
       flex-shrink: 0;
     }
 
+    .icon-box:hover {
+      transform: scale(1.15);
+    }
+
     .icon-box i {
-      color: white;
-      font-size: 24px;
-      transition: 0.3s ease-in-out;
+      color: #1b1b1b;
+      font-size: 28px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .icon-box i:hover {
+      color: #0d6efd;
     }
 
     /* Proprietor image in info box */
@@ -230,15 +322,1038 @@
       color: #ccc;
       padding: 40px 0;
     }
+
+
+
+    .services-heading {
+  font-size: 2.2rem;
+  color: #222;
+}
+
+.service-box {
+  background: #ffffff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.service-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.service-box h5 {
+  margin-bottom: 15px;
+  color: #0d6efd; /* Bootstrap primary color */
+}
+
+    .service-box p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .service-box h5 {
+      font-size: 1.3rem;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      color: #0d6efd;
+      margin-bottom: 15px;
+    }
+
+    /* MISSION & VISION SECTION */
+    #mission-vision {
+      background: linear-gradient(135deg, #0d6efd 0%, #0111ec 100%);
+      color: white;
+      padding: 80px 0;
+    }
+
+    .mission-vision-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+
+    .mission-vision-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .mission-vision-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .mission-vision-card p {
+      font-size: 1rem;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* ABOUT SECTION */
+    #about {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    #about h2 {
+      font-size: 2.5rem;
+      color: #1b1b1b;
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    #about h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #0d6efd, #0111ec);
+      border-radius: 2px;
+    }
+
+    .about-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .about-content p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .about-content .lead {
+      font-size: 1.2rem;
+      color: #0d6efd;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    /* PROPRIETOR SECTION */
+    #proprietor {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      padding: 80px 0;
+    }
+
+    #proprietor .proprietor-content {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    #proprietor h2 {
+      font-size: 2.5rem;
+      color: #1b1b1b;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    #proprietor h5 {
+      font-size: 1.3rem;
+      color: #0d6efd;
+      font-weight: 600;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #proprietor p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #555;
+    }
+
+    #proprietor::before {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #0d6efd, #0111ec);
+      margin: 0 auto 40px;
+      border-radius: 2px;
+    }
+
+    /* WHY CHOOSE US SECTION */
+    #why-choose-us {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      padding: 80px 0;
+    }
+
+    .section-heading {
+      font-size: 2.5rem;
+      color: #1b1b1b;
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .section-heading::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #0d6efd, #0111ec);
+      border-radius: 2px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 1px solid rgba(13, 110, 253, 0.1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(13, 110, 253, 0.15);
+      border-color: rgba(13, 110, 253, 0.3);
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0d6efd 0%, #0111ec 100%);
+      border-radius: 15px;
+      font-size: 2.5rem;
+      color: white;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-card h5 {
+      font-size: 1.2rem;
+      color: #1b1b1b;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* INDUSTRIES WE SERVE SECTION */
+    #industries {
+      background: #ffffff;
+      padding: 80px 0;
+    }
+
+    .industry-card {
+      background: linear-gradient(135deg, #f8f9fa 0%, #f0f4ff 100%);
+      padding: 40px 20px;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .industry-card:hover {
+      transform: translateY(-8px);
+      background: linear-gradient(135deg, #0d6efd 0%, #0111ec 100%);
+      border-color: #0d6efd;
+    }
+
+    .industry-icon {
+      font-size: 3rem;
+      color: #0d6efd;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .industry-card:hover .industry-icon {
+      color: white;
+      transform: scale(1.2);
+    }
+
+    .industry-card h6 {
+      font-size: 1rem;
+      color: #1b1b1b;
+      font-weight: 600;
+      margin: 0;
+      transition: color 0.3s ease;
+    }
+
+    .industry-card:hover h6 {
+      color: white;
+    }
+    @media (max-width: 1024px) {
+      body {
+        margin-top: 65px;
+      }
+
+      .navbar-brand img {
+        height: 42px;
+      }
+
+      .navbar-nav .nav-link {
+        margin-left: 12px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      body {
+        margin-top: 65px;
+      }
+
+      .navbar {
+        padding: 0.5rem 0 !important;
+      }
+
+      .navbar-brand img {
+        height: 40px;
+      }
+
+      .navbar-nav .nav-link {
+        margin-left: 8px;
+        font-size: 13px;
+        padding: 4px 0 !important;
+      }
+
+      .hero-section {
+        height: 65vh;
+      }
+
+      .display-4 {
+        font-size: 2rem;
+      }
+
+      .services-heading {
+        font-size: 1.7rem;
+      }
+
+      #about h2,
+      #proprietor h2 {
+        font-size: 1.9rem;
+      }
+
+      .mission-vision-card h3 {
+        font-size: 1.4rem;
+      }
+
+      .info-box {
+        flex: 1 1 48%;
+      }
+
+      .info-box-wrapper {
+        flex-wrap: wrap;
+        padding: 20px;
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        margin-top: 60px;
+        font-size: 13px;
+      }
+
+      .navbar {
+        padding: 0.4rem 0 !important;
+      }
+
+      .navbar-brand img {
+        height: 38px;
+      }
+
+      .navbar-nav .nav-link {
+        margin-left: 5px;
+        font-size: 12px;
+        padding: 3px 0 !important;
+      }
+
+      .hero-section {
+        height: 55vh;
+      }
+
+      .hero-overlay {
+        padding: 12px;
+      }
+
+      .display-4 {
+        font-size: 1.6rem;
+      }
+
+      .lead {
+        font-size: 0.9rem !important;
+      }
+
+      .btn-warning,
+      .btn-primary {
+        padding: 0.55rem 1.1rem;
+        font-size: 12px;
+      }
+
+      .services-heading {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+      }
+
+      .service-box {
+        padding: 18px 12px;
+      }
+
+      .service-box h5 {
+        font-size: 1rem;
+        min-height: 45px;
+      }
+
+      .service-icon {
+        font-size: 2rem;
+        margin-bottom: 8px;
+      }
+
+      .service-box p {
+        font-size: 0.85rem;
+      }
+
+      .mission-vision-card {
+        padding: 25px 18px;
+      }
+
+      .mission-vision-card h3 {
+        font-size: 1.2rem;
+      }
+
+      .mission-vision-card p {
+        font-size: 0.9rem;
+      }
+
+      #about h2,
+      #proprietor h2 {
+        font-size: 1.6rem;
+      }
+
+      .about-content p {
+        font-size: 0.9rem;
+      }
+
+      #proprietor h5 {
+        font-size: 1rem;
+      }
+
+      #proprietor p {
+        font-size: 0.9rem;
+      }
+
+      .info-box-wrapper {
+        padding: 15px;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .info-box {
+        flex: 1 1 calc(50% - 6px);
+        padding: 15px 12px;
+        margin-bottom: 8px;
+      }
+
+      .icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+      }
+
+      .icon-box i {
+        font-size: 24px;
+      }
+
+      .info-box h5 {
+        font-size: 0.85rem;
+      }
+
+      .section-heading {
+        font-size: 1.8rem;
+      }
+
+      .feature-card {
+        padding: 30px 20px;
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+      }
+
+      .feature-card h5 {
+        font-size: 1rem;
+      }
+
+      .feature-card p {
+        font-size: 0.85rem;
+      }
+
+      .industry-card {
+        padding: 30px 15px;
+      }
+
+      .industry-icon {
+        font-size: 2.5rem;
+      }
+
+      .industry-card h6 {
+        font-size: 0.9rem;
+      }
+
+      footer {
+        padding: 25px 0;
+      }
+
+      footer p {
+        font-size: 0.85rem;
+      }
+
+      footer small {
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      body {
+        margin-top: 58px;
+        font-size: 12px;
+        width: 100%;
+      }
+
+      .navbar {
+        padding: 0.35rem 0 !important;
+        min-height: 55px;
+        width: 100vw;
+      }
+
+      .navbar .container {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .navbar-brand {
+        flex-grow: 0;
+      }
+
+      .navbar-brand img {
+        height: 36px;
+        max-width: 120px;
+        width: auto;
+      }
+
+      .navbar-toggler {
+        padding: 0.25rem 0.5rem;
+      }
+
+      .navbar-nav {
+        gap: 0;
+      }
+
+      .navbar-nav .nav-link {
+        margin-left: 0;
+        font-size: 11px;
+        padding: 0.35rem 0.5rem !important;
+      }
+
+      .navbar-nav .nav-link::after {
+        height: 1px;
+      }
+
+      .hero-section {
+        height: 50vh;
+        min-height: 300px;
+      }
+
+      .hero-overlay {
+        padding: 8px;
+      }
+
+      .display-4 {
+        font-size: 1.2rem;
+        line-height: 1.3;
+      }
+
+      .lead {
+        font-size: 0.8rem !important;
+        margin: 8px 0 !important;
+      }
+
+      .btn-warning,
+      .btn-primary {
+        padding: 0.45rem 0.9rem;
+        font-size: 11px;
+      }
+
+      .btn-lg {
+        padding: 0.45rem 0.9rem !important;
+        font-size: 11px !important;
+      }
+
+      .services-heading {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .text-muted {
+        font-size: 0.75rem;
+      }
+
+      .service-box {
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+
+      .service-box h5 {
+        font-size: 0.9rem;
+        min-height: 35px;
+        margin-bottom: 8px;
+      }
+
+      .service-icon {
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+      }
+
+      .service-box p {
+        font-size: 0.75rem;
+        line-height: 1.4;
+      }
+
+      .py-5 {
+        padding: 25px 0 !important;
+      }
+
+      .mission-vision-card {
+        padding: 18px 14px;
+      }
+
+      .mission-vision-card h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .mission-vision-card p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      #about h2,
+      #proprietor h2 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+      }
+
+      #about h2::after,
+      #proprietor::before {
+        width: 45px;
+      }
+
+      .about-content {
+        max-width: 100%;
+        padding: 0 10px;
+      }
+
+      .about-content p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+
+      .about-content .lead {
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+      }
+
+      #proprietor {
+        padding: 40px 0;
+      }
+
+      #proprietor .proprietor-content {
+        max-width: 100%;
+        padding: 0 10px;
+      }
+
+      #proprietor h5 {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      #proprietor p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        margin-bottom: 8px;
+      }
+
+      #proprietor::before {
+        margin: 0 auto 15px;
+        width: 45px;
+      }
+
+      .info-box-wrapper {
+        padding: 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-radius: 12px;
+      }
+
+      .info-box {
+        flex: 1 1 100%;
+        padding: 12px 10px;
+        margin-bottom: 8px;
+        flex-direction: row;
+        gap: 12px;
+      }
+
+      .info-box div {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .icon-box {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        flex-shrink: 0;
+        border-radius: 8px;
+      }
+
+      .icon-box i {
+        font-size: 18px;
+      }
+
+      .info-box h5 {
+        font-size: 0.75rem;
+        margin-bottom: 2px;
+        word-break: break-word;
+      }
+
+      .info-box small {
+        font-size: 0.65rem;
+      }
+
+      .info-box a {
+        font-size: 0.7rem;
+      }
+
+      #why-choose-us {
+        padding: 50px 0;
+      }
+
+      .section-heading {
+        font-size: 1.5rem;
+      }
+
+      .section-heading::after {
+        width: 45px;
+      }
+
+      .feature-card {
+        padding: 20px 15px;
+      }
+
+      .feature-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+
+      .feature-card h5 {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+
+      .feature-card p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      #industries {
+        padding: 50px 0;
+      }
+
+      .industry-card {
+        padding: 25px 12px;
+      }
+
+      .industry-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .industry-card h6 {
+        font-size: 0.85rem;
+      }
+
+      #our-office {
+        padding: 30px 0;
+      }
+
+      #our-office h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      #our-office img.office-image {
+        max-height: 150px;
+      }
+
+      .client-card {
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+
+      .client-card h4 {
+        font-size: 0.8rem;
+        margin-bottom: 6px;
+      }
+
+      .display-6 {
+        font-size: 1.2rem;
+      }
+
+      footer {
+        padding: 18px 0;
+      }
+
+      footer p {
+        font-size: 0.75rem;
+        margin-bottom: 4px;
+      }
+
+      footer small {
+        font-size: 0.65rem;
+      }
+
+      .container {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+      }
+
+      .row {
+        margin-left: -4px;
+        margin-right: -4px;
+      }
+
+      .col-md-5,
+      .col-md-6,
+      .col-lg-3,
+      .col-lg-8 {
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      body {
+        margin-top: 55px;
+        font-size: 11px;
+      }
+
+      .navbar {
+        min-height: 50px;
+        padding: 0.3rem 0 !important;
+      }
+
+      .navbar-brand img {
+        height: 32px;
+        max-width: 100px;
+        width: auto;
+      }
+
+      .navbar-nav .nav-link {
+        font-size: 10px;
+        padding: 0.25rem 0.4rem !important;
+      }
+
+      .hero-section {
+        height: 45vh;
+        min-height: 250px;
+      }
+
+      .display-4 {
+        font-size: 1rem;
+      }
+
+      .lead {
+        font-size: 0.7rem !important;
+      }
+
+      .btn-warning,
+      .btn-primary {
+        padding: 0.4rem 0.8rem;
+        font-size: 10px;
+      }
+
+      .services-heading {
+        font-size: 1rem;
+      }
+
+      .service-box {
+        padding: 10px;
+      }
+
+      .service-box h5 {
+        font-size: 0.8rem;
+        min-height: 30px;
+      }
+
+      .service-icon {
+        font-size: 1.4rem;
+      }
+
+      .service-box p {
+        font-size: 0.7rem;
+      }
+
+      .mission-vision-card {
+        padding: 12px;
+      }
+
+      .mission-vision-card h3 {
+        font-size: 0.9rem;
+      }
+
+      .mission-vision-card p {
+        font-size: 0.75rem;
+      }
+
+      #about h2,
+      #proprietor h2 {
+        font-size: 1.1rem;
+      }
+
+      .about-content,
+      #proprietor .proprietor-content {
+        padding: 0 8px;
+      }
+
+      .info-box {
+        flex: 1 1 100%;
+        padding: 8px;
+      }
+
+      .icon-box {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        border-radius: 6px;
+      }
+
+      .icon-box i {
+        font-size: 16px;
+      }
+
+      .info-box h5 {
+        font-size: 0.7rem;
+      }
+
+      .info-box small {
+        font-size: 0.6rem;
+      }
+
+      footer {
+        padding: 12px 0;
+      }
+
+      footer p {
+        font-size: 0.7rem;
+      }
+
+      footer small {
+        font-size: 0.6rem;
+      }
+
+      #why-choose-us {
+        padding: 40px 0;
+      }
+
+      .section-heading {
+        font-size: 1.3rem;
+      }
+
+      .feature-card {
+        padding: 18px 12px;
+      }
+
+      .feature-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+      }
+
+      .feature-card h5 {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+      }
+
+      .feature-card p {
+        font-size: 0.75rem;
+        line-height: 1.4;
+      }
+
+      #industries {
+        padding: 40px 0;
+      }
+
+      .industry-card {
+        padding: 20px 10px;
+      }
+
+      .industry-icon {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+      }
+
+      .industry-card h6 {
+        font-size: 0.8rem;
+      }
+    }
+
   </style>
 </head>
 <body>
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg shadow-sm py-3 fixed-top">
     <div class="container">
-      <a class="navbar-brand" href="#"><img src="assets/img/log.png" alt="OMSAI Infotech Logo" /></a>
-      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+      <a class="navbar-brand" href="#"><img src="assets/img/logo2.jpg" alt="OMSAI Infotech Logo" /></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
         <ul class="navbar-nav fw-medium">
@@ -256,36 +1371,112 @@
     <div class="hero-overlay" data-aos="zoom-in">
       <div>
         <h1 class="display-4 fw-bold" data-aos="fade-up" data-aos-delay="200">
-          Professional BPO & Data Entry Services
+         Remote Outsourcing Service Industry
         </h1>
         <p class="lead mt-3" data-aos="fade-up" data-aos-delay="400">
-          Empowering organizations with reliable, efficient and secure data solutions.
+        specializing in remote job outsourcing and digital operations management.
         </p>
-        <a href="#services" class="btn btn-warning btn-lg mt-3" data-aos="fade-up" data-aos-delay="600">Explore Services</a>
+        <a href="#services" class="btn btn-primary btn-lg mt-3" data-aos="fade-up" data-aos-delay="600">Explore Services</a>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES SECTION -->
-  <section class="py-5" id="services">
+<!-- SERVICES SECTION -->
+<section class="py-5" id="services">
+  <div class="container">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold services-heading">Our Services</h2>
+      <p class="text-muted">Comprehensive solutions tailored to streamline your business operations</p>
+    </div>
+
+    <div class="row g-4">
+      
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-box text-center">
+          <div class="service-icon">
+            <i class="bi bi-briefcase"></i>
+          </div>
+          <h5 class="fw-bold">Administrative & Virtual Assistance</h5>
+          <p>
+            • Virtual executive support<br>
+            • Email & calendar management<br>
+            • Data entry & documentation<br>
+            • Travel coordination & scheduling
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-box text-center">
+          <div class="service-icon">
+            <i class="bi bi-headset"></i>
+          </div>
+          <h5 class="fw-bold">Customer Support Services</h5>
+          <p>
+            • Inbound/outbound assistance<br>
+            • Live chat & email support<br>
+            • Helpdesk management<br>
+            • Complaint resolution
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-box text-center">
+          <div class="service-icon">
+            <i class="bi bi-palette"></i>
+          </div>
+          <h5 class="fw-bold">Digital & Creative Services</h5>
+          <p>
+            • Social media management<br>
+            • Content writing & editing<br>
+            • Digital marketing support<br>
+            • Graphic design assistance
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-box text-center">
+          <div class="service-icon">
+            <i class="bi bi-calculator"></i>
+          </div>
+          <h5 class="fw-bold">Finance & Back-Office Support</h5>
+          <p>
+            • Bookkeeping & accounts processing<br>
+            • Invoice management<br>
+            • Payroll assistance<br>
+            • Vendor & procurement support
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- MISSION & VISION SECTION -->
+  <section class="py-5" id="mission-vision">
     <div class="container">
-      <div class="row g-4 services">
-        <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="200">
-          <img src="assets/img/data-entry.jpg.png" alt="Data Entry Services" class="img-fluid mb-3 service-image" />
-          <h5 class="fw-bold">Data Entry Services</h5>
-          <p>Fast, accurate and secure data entry operations handled by trained professionals.</p>
+      <h2 class="fw-bold text-center mb-5" data-aos="fade-up">Our Mission & Vision</h2>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-right" data-aos-delay="200">
+          <div class="mission-vision-card">
+            <h3><i class="bi bi-bullseye"></i> Our Mission</h3>
+            <p>
+              To deliver high-quality remote services that empower businesses to operate efficiently, innovate faster, and achieve sustainable growth.
+            </p>
+          </div>
         </div>
-
-        <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="400">
-          <img src="assets/img/back-office.jpg" alt="Back Office Processing" class="img-fluid mb-3 service-image" />
-          <h5 class="fw-bold">Back Office Processing</h5>
-          <p>Reliable back-office support to help businesses operate efficiently & cost-effectively.</p>
-        </div>
-
-        <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="600">
-          <img src="assets/img/document-management.jpg" alt="Document Management" class="img-fluid mb-3 service-image" />
-          <h5 class="fw-bold">Document Management</h5>
-          <p>Secure handling, scanning, indexing and digital documentation services.</p>
+        <div class="col-md-6" data-aos="fade-left" data-aos-delay="400">
+          <div class="mission-vision-card">
+            <h3><i class="bi bi-star"></i> Our Vision</h3>
+            <p>
+              To become a trusted global outsourcing partner known for reliability, professionalism, and exceptional service delivery.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -309,126 +1500,208 @@
     </div>
   </section>
 
-  <!-- OUR CLIENTS SECTION -->
-  <section id="our-clients">
-    <div class="container">
-      <h2 class="fw-bold text-center" data-aos="fade-up">Our Clients</h2>
-      <div class="row g-4 justify-content-center">
-        <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="client-card">
-            <h5>Client 1</h5>
-            <p><h2><b>MISTY IT SERVICES PVT LTD</b></h2></p>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="400">
-          <div class="client-card">
-            <h5>Client 2</h5>
-            <p><h2><b>GREENRACE TECHNOLOGIES PVT LTD</b></h2></p>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="600">
-          <div class="client-card">
-            <h5>Client 3</h5>
-            <p><h2><b>SABKA SABKUCH BUSINESS PVT LTD</b></h2></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+ 
 
   <!-- ABOUT SECTION -->
-  <section class="py-5 bg-light" id="about">
+  <section class="py-5" id="about">
     <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-6" data-aos="fade-right">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 about-content" data-aos="fade-up" data-aos-delay="200">
+          <h2 class="fw-bold mb-4">About OMSAI Infotech</h2>
+          <p class="lead">Professional Excellence in Remote Outsourcing</p>
+          <p>Omsai InfoTech is a professional service-based organization specializing in remote job outsourcing and digital operations management. We provide scalable, reliable, and cost-effective solutions to businesses globally, helping them streamline workflows, reduce operational costs, and focus on core business growth.</p>
           
-        </div>
-        <div class="col-md-6" data-aos="fade-left">
-          <h2 class="fw-bold mb-3">About OMSAI Infotech</h2>
-          <p class="lead">Your trusted partner for BPO and IT-enabled services.</p>
-          <p>OMSAI Infotech specializes in delivering world-class data entry, back-office support and business process outsourcing services. Our team ensures accuracy, confidentiality and timely delivery for all projects.</p>
-          <a href="#contact" class="btn btn-primary mt-3">Get in Touch</a>
+          <p>With a skilled remote workforce, advanced digital tools, and a strong commitment to quality, we ensure that clients receive seamless support across various business functions. Our team is dedicated to delivering excellence in every project we undertake.</p>
+
+          <a href="#contact" class="btn btn-primary btn-lg mt-4">Get in Touch</a>
         </div>
       </div>
     </div>
   </section>
 
 
-    <section class="py-5" id="company-info">
-    <div class="container">
-      <div class="row g-4 justify-content-center">
-        <div class="col-md-5" data-aos="fade-up" data-aos-delay="200">
-          <div class="client-card text-center">
-            <h4 class="fw-bold">Number of Employees</h4>
-            <p class="display-6">50+</p>
-          </div>
-        </div>
-        <div class="col-md-5" data-aos="fade-up" data-aos-delay="400">
-          <div class="client-card text-center">
-            <h4 class="fw-bold">GST Number</h4>
-            <p class="display-6">29ANPPA7731A1Z5</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
 
 
   <!-- PROPRIETOR SECTION -->
   <section id="proprietor">
     <div class="container">
-      <div class="row align-items-center justify-content-center">
-        <div class="col-md-4 text-center" data-aos="fade-right" data-aos-delay="200">
-          <img src="assets/img/md1.jpg" alt="Proprietor Rajesh Acharya" class="img-fluid proprietor-img-main" />
+      <div class="proprietor-content" data-aos="fade-up" data-aos-delay="200">
+        <h2 class="fw-bold mb-2">Rajesh Acharya</h2>
+        <h5>Director</h5>
+        <p>Rajesh Acharya founded OMSAI Infotech to transform how businesses leverage distributed teams. His strategic vision focuses on delivering scalable, secure, and cos
+        t-effective solutions that empower organizations to scale operations without geographical boundaries.
+        </p>
+        <p>
+          Rajesh's commitment to operational excellence, data security, and client satisfaction has established OMSAI Infotech as a trusted partner for businesses seeking reliable remote support services. He believes in fostering a culture of innovation and continuous improvement across all service verticals.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US SECTION -->
+  <section class="py-5" id="why-choose-us">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="fw-bold section-heading">Why Choose Us</h2>
+        <p class="text-muted">Discover what sets OMSAI Infotech apart from the competition</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <h5>Skilled Remote Workforce</h5>
+            <p>Professionally trained and experienced specialists ready to support your business operations.</p>
+          </div>
         </div>
-        <div class="col-md-6 text-center text-md-start" data-aos="fade-left" data-aos-delay="400">
-          <h2 class="fw-bold mb-2">Rajesh Acharya</h2>
-          <h5 class="text-primary mb-3">Proprietor</h5>
-          <p>
-            Rajesh Acharya leads OMSAI Infotech with a vision of delivering
-            high-quality BPO and data entry services. With a strong emphasis on
-            accuracy, security, and efficiency, he ensures that our clients
-            receive top-notch solutions for their business needs.
-          </p>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-piggy-bank-fill"></i>
+            </div>
+            <h5>Cost-Effective Solutions</h5>
+            <p>Reduce hiring, overhead, and operational expenses without compromising on quality.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-shield-lock-fill"></i>
+            </div>
+            <h5>High Confidentiality</h5>
+            <p>Strict data privacy, secure systems, and NDA-based operations for complete peace of mind.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h5>Quality Assurance</h5>
+            <p>Multi-layer review and performance monitoring to ensure exceptional service delivery.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            <h5>Scalable Operations</h5>
+            <p>Easily scale your support team as your business grows without infrastructure constraints.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="700">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-award-fill"></i>
+            </div>
+            <h5>Industry Excellence</h5>
+            <p>Proven expertise across multiple industries with a track record of success.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT SECTION -->
-  <section class="py-5" id="contact">
+  <!-- INDUSTRIES WE SERVE SECTION -->
+  <section class="py-5" id="industries">
     <div class="container">
-      <h2 class="fw-bold text-center mb-4" data-aos="fade-up">Contact Us</h2>
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="fw-bold section-heading">Industries We Serve</h2>
+        <p class="text-muted">Trusted by businesses across diverse sectors</p>
+      </div>
 
-      <div class="row justify-content-center">
-        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-          <form class="p-4 shadow rounded bg-white">
-            <div class="mb-3">
-              <label class="form-label">Your Name</label>
-              <input type="text" class="form-control" placeholder="Enter your name" />
+      <div class="row g-4">
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i class="bi bi-shop"></i>
             </div>
+            <h6>E-Commerce</h6>
+          </div>
+        </div>
 
-            <div class="mb-3">
-              <label class="form-label">Email Address</label>
-              <input type="email" class="form-control" placeholder="Enter your email" />
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i class="bi bi-hospital"></i>
             </div>
+            <h6>Healthcare Administration</h6>
+          </div>
+        </div>
 
-            <div class="mb-3">
-              <label class="form-label">Message</label>
-              <textarea class="form-control" rows="4" placeholder="Write your message"></textarea>
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i class="bi bi-building"></i>
             </div>
+            <h6>Real Estate</h6>
+          </div>
+        </div>
 
-            <button class="btn btn-primary w-100">Submit</button>
-          </form>
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="500">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i class="bi bi-cash-coin"></i>
+            </div>
+            <h6>Finance & Accounting</h6>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="600">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i class="bi bi-book-half"></i>
+            </div>
+            <h6>Education & EdTech</h6>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="700">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i class="bi bi-cup-straw"></i>
+            </div>
+            <h6>Hospitality</h6>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="800">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i class="bi bi-truck"></i>
+            </div>
+            <h6>Manufacturing & Logistics</h6>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="900">
+          <div class="industry-card">
+            <div class="industry-icon">
+              <i class="bi bi-briefcase-fill"></i>
+            </div>
+            <h6>& More Industries</h6>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CONTACT INFO BOXES -->
-  <section class="contact-info-section">
+  <section class="contact-info-section" id="contact">
     <div class="container">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <h2 class="fw-bold section-heading">Get In Touch</h2>
+        <p class="text-muted">We're here to help and answer any question you might have</p>
+      </div>
       <div class="info-box-wrapper">
         <!-- Phone Number -->
         <div class="info-box" data-aos="fade-up" data-aos-delay="200">
@@ -447,7 +1720,11 @@
             <i class="bi bi-envelope-fill"></i>
           </div>
           <div>
-            <h5 class="mb-0">omsaiinfotech25@gmail.com</h5>
+            <h5 class="mb-0">
+              <a href="mailto:omsaiinfotech25@gmail.com" style="text-decoration: none; color: inherit;">
+                omsaiinfotech25@gmail.com
+              </a>
+            </h5>
             <small>Drop us a line</small>
           </div>
         </div>
@@ -459,11 +1736,22 @@
           </div>
           <div>
             <h5 class="mb-0">
-              <a href="https://share.google/rlmLwn7LbbUTdJ2YV">
-                Dhruvi Complex, Katapadi-Udupi Karnataka India
+              <a href="https://share.google/rlmLwn7LbbUTdJ2YV" style="text-decoration: none; color: #1b1b1b;">
+                Dhruvi Complex, Katapadi-Udupi Karnataka India Pincode-574105
               </a>
             </h5>
             <small>Location</small>
+          </div>
+        </div>
+
+        <!-- GST Number -->
+        <div class="info-box" data-aos="fade-up" data-aos-delay="500">
+          <div class="icon-box">
+            <i class="bi bi-file-earmark-check"></i>
+          </div>
+          <div>
+            <h5 class="mb-0">29ANPPA7731A1Z5</h5>
+            <small>GST Number</small>
           </div>
         </div>
       </div>
@@ -473,8 +1761,8 @@
   <!-- FOOTER -->
   <footer>
     <div class="container text-center">
-      <p class="mb-1">&copy; 2025 OMSAI Infotech. All Rights Reserved.</p>
-      <small>Professional BPO • Data Entry • Back-Office Support</small>
+      <p class="mb-1">&copy; 2026 OMSAI Infotech. All Rights Reserved.</p>
+      <small>Remote Services • Digital Operations Support</small>
     </div>
   </footer>
 
